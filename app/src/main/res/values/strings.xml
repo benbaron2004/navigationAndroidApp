@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">BenGo!</string>
+    <string name="data">Phone data</string>
+    <string name="map">Map</string>
+    <string name="lat">Lat:</string>
+    <string name="lon">Lon:</string>
+    <string name="satellites_data">Phone Satellites Data</string>
+    <string name="phone_location">phone location</string>
+    <string name="calc_location">calc location</string>
+    <string name="raw_measurements">Raw data recording</string>
+    <string name="satName">name</string>
+    <string name="satSnr">snr</string>
+    <string name="is_sat_used">is used</string>
+    <string name="satEl">elevation</string>
+    <string name="satAz">azimuth</string>
+    <string name="number">number</string>
+    <string name="Constellation_selection">Constellation selection</string>
+</resources>

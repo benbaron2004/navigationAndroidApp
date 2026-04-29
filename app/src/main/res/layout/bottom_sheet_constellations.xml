@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layoutDirection="ltr">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/Constellation_selection"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:paddingBottom="8dp" />
+
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/switchGPS"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="GPS"
+        android:checked="true" />
+
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/switchGLONASS"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="GLONASS"
+        android:checked="true" />
+
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/switchGALILEO"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="GALILEO"
+        android:checked="true" />
+
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/switchBEIDOU"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="BEIDOU"
+        android:checked="true" />
+</LinearLayout>
