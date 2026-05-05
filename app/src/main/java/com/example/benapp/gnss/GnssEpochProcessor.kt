@@ -37,7 +37,7 @@ class GnssEpochProcessor {
             // filtering by satellite
             val satName = formatSvName(m.constellationType, m.svid)
             if (selectedSatellites.isNotEmpty() && selectedSatellites[satName] != true) return@mapNotNull null
-            
+
             if (m.cn0DbHz < 10.0) return@mapNotNull null
             if ((m.state and GnssMeasurement.STATE_CODE_LOCK) == 0) return@mapNotNull null
 
@@ -84,7 +84,8 @@ class GnssEpochProcessor {
                 receivedSvTimeNanos = m.receivedSvTimeNanos,
                 pseudorangeMeters = pseudorangeMeters,
                 carrierFrequencyHz = carrierFreq,
-                frequencyBand = band
+                frequencyBand = band,
+                usedInFix = false
             )
         }
 

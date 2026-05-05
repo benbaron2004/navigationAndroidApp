@@ -31,7 +31,8 @@ data class GnssSatelliteMeasurement(
     val receivedSvTimeNanos: Long,
     val pseudorangeMeters: Double,
     val carrierFrequencyHz: Float?,
-    val frequencyBand: String
+    val frequencyBand: String,
+    val usedInFix: Boolean
 )
 
 class GnssRecordingService : Service() {
@@ -46,6 +47,9 @@ class GnssRecordingService : Service() {
     private var ubxFile: File? = null
 
     private val NOTIF_CHANNEL_ID = "GnssRecordingChannel"
+
+    @Volatile
+    private var lastGnssStatus: GnssStatus? = null
 
     companion object {
         var isRunning = false
@@ -100,6 +104,12 @@ class GnssRecordingService : Service() {
             .setSmallIcon(android.R.drawable.ic_menu_mylocation)
             .setOngoing(true)
             .build()
+    }
+
+    private val statusCallback = object : GnssStatus.Callback() {
+        override fun onSatelliteStatusChanged(status: GnssStatus) {
+            lastGnssStatus = status
+        }
     }
 
     private val gnssCallback =
@@ -176,6 +186,20 @@ class GnssRecordingService : Service() {
 
                         val band = getFrequencyBand(carrierFreq, m.constellationType)
 
+                        val statusSnapshot = lastGnssStatus
+                        val usedInFix = if (statusSnapshot != null) {
+                            var found = false
+                            for (i in 0 until statusSnapshot.satelliteCount) {
+                                if (statusSnapshot.getSvid(i) == m.svid &&
+                                    statusSnapshot.getConstellationType(i) == m.constellationType
+                                ) {
+                                    found = statusSnapshot.usedInFix(i)
+                                    break
+                                }
+                            }
+                            found
+                        } else false
+
                         GnssSatelliteMeasurement(
                             satelliteId = formatSvName(m.constellationType, m.svid),
                             constellationType = m.constellationType,
@@ -187,7 +211,8 @@ class GnssRecordingService : Service() {
                             receivedSvTimeNanos = m.receivedSvTimeNanos,
                             pseudorangeMeters = pseudorangeMeters,
                             carrierFrequencyHz = carrierFreq,
-                            frequencyBand = band
+                            frequencyBand = band,
+                            usedInFix = usedInFix
                         )
                     }
 
@@ -211,7 +236,8 @@ class GnssRecordingService : Service() {
                         append(timeNanos); append(",")
                         append(hwDiscontinuityCount); append(",")
                         append(sat.carrierFrequencyHz ?: 0.0); append(",")
-                        append(sat.frequencyBand)
+                        append(sat.frequencyBand); append(",")
+                        append(sat.usedInFix)
                         append("\n")
                     }
                     csvWriter?.write(line)
@@ -295,7 +321,7 @@ class GnssRecordingService : Service() {
             "timestampMillis,satelliteId,constellationType,svid,cn0DbHz," +
                     "pseudorangeRateMetersPerSecond,accumulatedDeltaRangeMeters,accumulatedDeltaRangeState," +
                     "receivedSvTimeNanos,pseudorangeMeters,latitude,longitude,altitude," +
-                    "fullBiasNanos,biasNanos,timeNanos,hwDiscontinuityCount,carrierFrequencyHz,frequencyBand\n"
+                    "fullBiasNanos,biasNanos,timeNanos,hwDiscontinuityCount,carrierFrequencyHz,frequencyBand,isUsedInFix\n"
         )
 
         val handler = Handler(Looper.getMainLooper())
@@ -321,6 +347,11 @@ class GnssRecordingService : Service() {
             locationListener!!
         )
 
+        locationManager.registerGnssStatusCallback(
+            statusCallback,
+            Handler(Looper.getMainLooper())
+        )
+
         Log.d(
             TAG,
             "GNSS recording started: ${csvFile!!.absolutePath} and ${ubxFile!!.absolutePath}"
@@ -329,6 +360,8 @@ class GnssRecordingService : Service() {
 
     private fun stopRecording() {
         locationManager.unregisterGnssMeasurementsCallback(gnssCallback)
+        locationManager.unregisterGnssStatusCallback(statusCallback)
+
         locationListener?.let { locationManager.removeUpdates(it) }
         lastLocation = null
         csvWriter?.flush()

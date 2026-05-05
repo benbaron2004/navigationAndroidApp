@@ -44,10 +44,6 @@ class GnssRealtimeService : Service() {
     private val sendPort = 2101
     private val recvPort = 2102
 
-    private lateinit var csvFile: File
-    private var csvWriter: BufferedWriter? = null
-    private var csvCounter = 0
-
     private val measCallback = object : GnssMeasurementsEvent.Callback() {
         override fun onGnssMeasurementsReceived(event: GnssMeasurementsEvent) {
 
@@ -118,25 +114,6 @@ class GnssRealtimeService : Service() {
             handleServerUbx(data)
         }
 
-        // ==== CSV INIT ====
-        val dir = getExternalFilesDir(null)
-
-        if (dir != null) {
-            val sdf = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US)
-            val fileName = "gnss_log_${sdf.format(Date())}.csv"
-            csvFile = File(dir, fileName)
-            csvWriter = csvFile.bufferedWriter()
-
-            csvWriter?.apply {
-                append("timestamp,latitude,longitude,altitude\n")
-                flush()
-            }
-
-            Log.d("GNSS", "CSV file created at: ${csvFile.absolutePath}")
-        } else {
-            Log.e("GNSS", "External files dir is null!")
-        }
-
         LocalBroadcastManager.getInstance(this)
             .registerReceiver(constellationReceiver, IntentFilter("UPDATE_CONSTELLATIONS"))
 
@@ -145,6 +122,16 @@ class GnssRealtimeService : Service() {
                 satelliteSelectionReceiver,
                 IntentFilter("UPDATE_SELECTED_SATELLITES")
             )
+
+        try {
+            val rtk = com.example.benapp.rtk.RtkEngine()
+            val result = rtk.test()
+
+            Log.d("RTK_TEST", "JNI RESULT = $result")
+        } catch (e: Exception) {
+            Log.e("RTK_TEST", "JNI ERROR", e)
+        }
+
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -195,9 +182,6 @@ class GnssRealtimeService : Service() {
         LocalBroadcastManager.getInstance(this).unregisterReceiver(constellationReceiver)
         locationManager.unregisterGnssMeasurementsCallback(measCallback)
 
-        csvWriter?.close()
-        csvWriter = null
-
         tcpSend.stopClient()
         tcpRecv.stopClient()
     }
@@ -212,18 +196,6 @@ class GnssRealtimeService : Service() {
             val alt = parts[4].toDoubleOrNull()
 
             if (lat != null && lon != null) {
-                // ===== SAVE TO CSV =====
-                val timestamp = System.currentTimeMillis()
-                csvWriter?.apply {
-                    append("$timestamp,$lat,$lon,${alt ?: ""}\n")
-                    csvCounter++
-
-                    if (csvCounter >= 50) {
-                        flush()
-                        csvCounter = 0
-                    }
-                }
-
                 val intent = Intent("GNSS_POSITION_UPDATE")
                 intent.putExtra("lat", lat)
                 intent.putExtra("lon", lon)
@@ -237,9 +209,6 @@ class GnssRealtimeService : Service() {
 
     override fun onTaskRemoved(rootIntent: Intent?) {
         locationManager.unregisterGnssMeasurementsCallback(measCallback)
-
-        csvWriter?.close()
-        csvWriter = null
 
         tcpSend.stopClient()
         tcpRecv.stopClient()

@@ -27,7 +27,7 @@ class DataFragment : Fragment() {
     private lateinit var visibleText: TextView
 
     private val locationListener = android.location.LocationListener { }
-
+    
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
