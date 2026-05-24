@@ -20,12 +20,12 @@ import android.os.Looper
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import com.example.benapp.rtk.NtripClient
+import com.example.benapp.rtk.RtkEngine
+import com.example.benapp.rtk.geoid_finder
 import com.example.benapp.ubx.UbxFrameBuilder
-import java.io.BufferedWriter
 import java.io.File
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import java.io.FileOutputStream
 import kotlin.collections.emptyMap
 
 @Suppress("DEPRECATION")
@@ -36,13 +36,39 @@ class GnssRealtimeService : Service() {
     private lateinit var locationManager: LocationManager
     private val ubxProcessor = GnssEpochProcessor()
 
-    // TCP Clients
-    private lateinit var tcpSend: TcpClient
-    private lateinit var tcpRecv: TcpClient
+    private lateinit var rtkEngine: RtkEngine
+    private lateinit var ntripClient: NtripClient
 
-    private val serverHost = "129.159.152.84"
-    private val sendPort = 2101
-    private val recvPort = 2102
+    private var ubxFile: FileOutputStream? = null
+
+    private val handler = Handler(Looper.getMainLooper())
+
+    private val rtkRunnable = object : Runnable {
+        override fun run() {
+            try {
+                val sol = rtkEngine.getSolution()
+
+                val lat = sol[0]
+                val lon = sol[1]
+                val fix = sol[3]
+
+                Log.d("RTK", "LAT=$lat LON=$lon FIX=$fix")
+
+                val intent = Intent("GNSS_POSITION_UPDATE")
+                intent.putExtra("lat", lat)
+                intent.putExtra("lon", lon)
+                intent.putExtra("fix", fix)
+
+                LocalBroadcastManager.getInstance(this@GnssRealtimeService)
+                    .sendBroadcast(intent)
+
+            } catch (e: Exception) {
+                Log.e("RTK", "Solution error", e)
+            }
+
+            handler.postDelayed(this, 1000)
+        }
+    }
 
     private val measCallback = object : GnssMeasurementsEvent.Callback() {
         override fun onGnssMeasurementsReceived(event: GnssMeasurementsEvent) {
@@ -54,7 +80,14 @@ class GnssRealtimeService : Service() {
 
             val payload = epoch.ubxPayload
             val ubxFrame = UbxFrameBuilder().buildRawx(payload)
-            tcpSend.send(ubxFrame)
+
+            try {
+                ubxFile?.write(ubxFrame)
+            } catch (e: Exception) {
+                Log.e("GNSS", "UBX write error", e)
+            }
+
+            rtkEngine.feedRoverData(ubxFrame)
         }
     }
 
@@ -105,38 +138,48 @@ class GnssRealtimeService : Service() {
         super.onCreate()
         locationManager = getSystemService(LocationManager::class.java)
 
-        tcpSend = TcpClient(serverHost, sendPort)
-        tcpSend.start()
+        rtkEngine = RtkEngine()
 
-        tcpRecv = TcpClient(serverHost, recvPort)
-        tcpRecv.start()
-        tcpRecv.onServerDataReceived = { data ->
-            handleServerUbx(data)
+        val ubxFilePath = File(getExternalFilesDir(null), "rover_log.ubx")
+        ubxFile = FileOutputStream(ubxFilePath, true)
+        Log.d("GNSS", "UBX LOG FILE: ${ubxFilePath.absolutePath}")
+
+        val geoidPath = geoid_finder().getGeoidFilePath(this)
+        val tracePath = File(getExternalFilesDir(null), "rtk_trace.txt").absolutePath
+
+        val started = rtkEngine.startRtkServer(geoidPath, tracePath)
+        Log.d("RTK", "RTK STARTED = $started")
+
+        ntripClient = NtripClient(
+            context = this,
+            host = "products.igs-ip.net",
+            port = 2101,
+            mountPoint = "RTCM3EPH",
+            username = "data_search",
+            password = "QWERty!12345"
+        )
+
+        ntripClient.onRtcmDataReceived = { data ->
+            rtkEngine.feedBaseData(data)
         }
+        ntripClient.startStream()
 
         LocalBroadcastManager.getInstance(this)
             .registerReceiver(constellationReceiver, IntentFilter("UPDATE_CONSTELLATIONS"))
 
         LocalBroadcastManager.getInstance(this)
             .registerReceiver(
-                satelliteSelectionReceiver,
-                IntentFilter("UPDATE_SELECTED_SATELLITES")
+                satelliteSelectionReceiver, IntentFilter("UPDATE_SELECTED_SATELLITES")
             )
-
-        try {
-            val rtk = com.example.benapp.rtk.RtkEngine()
-            val result = rtk.test()
-
-            Log.d("RTK_TEST", "JNI RESULT = $result")
-        } catch (e: Exception) {
-            Log.e("RTK_TEST", "JNI ERROR", e)
-        }
-
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         startForegroundInternal()
         startGnss()
+
+        handler.removeCallbacks(rtkRunnable)
+        handler.post(rtkRunnable)
+
         return START_NOT_STICKY
     }
 
@@ -171,8 +214,8 @@ class GnssRealtimeService : Service() {
 
     @SuppressLint("MissingPermission")
     private fun startGnss() {
-        val handler = Handler(Looper.getMainLooper())
-        locationManager.registerGnssMeasurementsCallback(measCallback, handler)
+        val gnssHandler = Handler(Looper.getMainLooper())
+        locationManager.registerGnssMeasurementsCallback(measCallback, gnssHandler)
     }
 
     override fun onDestroy() {
@@ -180,38 +223,22 @@ class GnssRealtimeService : Service() {
         Log.d("GNSS", "Service destroyed")
 
         LocalBroadcastManager.getInstance(this).unregisterReceiver(constellationReceiver)
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(satelliteSelectionReceiver)
         locationManager.unregisterGnssMeasurementsCallback(measCallback)
 
-        tcpSend.stopClient()
-        tcpRecv.stopClient()
-    }
+        rtkEngine.stopRtkServer()
+        ntripClient.stop()
 
-    private fun handleServerUbx(data: ByteArray) {
-        val text = data.toString(Charsets.US_ASCII).trim()
+        ubxFile?.flush()
+        ubxFile?.close()
 
-        val parts = text.split("\\s+".toRegex())
-        if (parts.size >= 5) {
-            val lat = parts[2].toDoubleOrNull()
-            val lon = parts[3].toDoubleOrNull()
-            val alt = parts[4].toDoubleOrNull()
-
-            if (lat != null && lon != null) {
-                val intent = Intent("GNSS_POSITION_UPDATE")
-                intent.putExtra("lat", lat)
-                intent.putExtra("lon", lon)
-                LocalBroadcastManager.getInstance(this).sendBroadcast(intent)
-                Log.d("GNSS_DEBUG", "Broadcast sent")
-            }
-        }
+        handler.removeCallbacks(rtkRunnable)
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onTaskRemoved(rootIntent: Intent?) {
         locationManager.unregisterGnssMeasurementsCallback(measCallback)
-
-        tcpSend.stopClient()
-        tcpRecv.stopClient()
 
         stopForeground(true)
         stopSelf()

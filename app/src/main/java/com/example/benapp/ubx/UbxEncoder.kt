@@ -42,7 +42,8 @@ object UbxEncoder {
             val wavelength = SPEED_OF_LIGHT / freqHz
 
             val prMes = sat.pseudorangeMeters
-            val cpMes = sat.accumulatedDeltaRangeMeters / wavelength
+//            val cpMes = sat.accumulatedDeltaRangeMeters / wavelength
+            val cpMes = 0.0
             val doMes = -(sat.pseudorangeRateMetersPerSecond / wavelength).toFloat()
 
 
@@ -50,7 +51,8 @@ object UbxEncoder {
                 .order(ByteOrder.LITTLE_ENDIAN)
                 .putDouble(prMes)              // prMes (m)
                 .putDouble(cpMes)              // cpMes (cycles)
-                .putFloat(doMes)               // doMes (Hz)
+//                .putFloat(doMes)               // doMes (Hz)
+                .putFloat(0f)
                 .put(gnssId.toByte())
                 .put(sat.svid.toByte())
                 .put(sigId.toByte())

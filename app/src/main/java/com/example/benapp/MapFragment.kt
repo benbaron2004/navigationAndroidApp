@@ -63,11 +63,9 @@ class MapFragment : Fragment() {
         override fun run() {
             val now = System.currentTimeMillis()
 
-            if (cbCalcLocation.isChecked &&
-                lastGnssUpdateTime != 0L &&
+            if (lastGnssUpdateTime != 0L &&
                 now - lastGnssUpdateTime > gnssTimeoutMillis
             ) {
-                // change to gray icon to indicate timeout
                 calcMarker.icon = ContextCompat.getDrawable(
                     requireContext(),
                     R.drawable.ic_location_dot_gray
@@ -332,7 +330,6 @@ class MapFragment : Fragment() {
         override fun onReceive(context: Context?, intent: Intent?) {
             if (intent?.action == "SATELLITE_UPDATE") {
                 val map = intent.getSerializableExtra("satelliteMap") as? HashMap<String, Boolean>
-                Log.d("MAP_DEBUG", "Received satellite map: ${map?.keys}")
 
                 map?.keys?.forEach { satName ->
                     if (settingsViewModel.selectedSatellites[satName] == null) {
@@ -345,7 +342,6 @@ class MapFragment : Fragment() {
                                 as? SatelliteBottomSheet
                     bottomSheet?.addSatelliteIfNew(satName)
                 }
-
             }
         }
     }

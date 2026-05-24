@@ -5,8 +5,8 @@
     <string name="lat">Lat:</string>
     <string name="lon">Lon:</string>
     <string name="satellites_data">Phone Satellites Data</string>
-    <string name="phone_location">phone location</string>
-    <string name="calc_location">calc location</string>
+    <string name="phone_location">Phone location</string>
+    <string name="calc_location">RTK calc location</string>
     <string name="raw_measurements">Raw data recording</string>
     <string name="satName">name</string>
     <string name="satSnr">snr</string>
