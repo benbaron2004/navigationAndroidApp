@@ -15,8 +15,14 @@ import android.util.Log
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
+import androidx.room.Room
+import com.example.benapp.data.AppDatabase
+import com.example.benapp.data.Recording
 import com.example.benapp.ubx.UbxEncoder
 import com.example.benapp.ubx.UbxWriter
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import java.io.BufferedWriter
 import java.io.File
 
@@ -51,6 +57,8 @@ class GnssRecordingService : Service() {
     @Volatile
     private var lastGnssStatus: GnssStatus? = null
 
+    private lateinit var db: AppDatabase
+
     companion object {
         var isRunning = false
         var recordingStartTime = 0L
@@ -60,6 +68,11 @@ class GnssRecordingService : Service() {
         super.onCreate()
         locationManager = getSystemService(LocationManager::class.java)
         createNotificationChannel()
+
+        db = Room.databaseBuilder(
+            applicationContext,
+            AppDatabase::class.java, "recordings.db"
+        ).build()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -305,17 +318,27 @@ class GnssRecordingService : Service() {
             return
         }
 
-        val dir = File(
-            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS),
-            "GNSSRecorder"
-        )
-        if (!dir.exists()) {
-            dir.mkdirs()
-        }
+        val sessionId = System.currentTimeMillis().toString()
 
-        val sessionTime = System.currentTimeMillis()
+        val baseDir = File(applicationContext.filesDir, "recordings")
+        val sessionDir = File(baseDir, sessionId)
+        sessionDir.mkdirs()
 
-        csvFile = File(dir, "raw_gnss_${sessionTime}.csv")
+        csvFile = File(sessionDir, "raw.csv")
+        ubxFile = File(sessionDir, "raw.ubx")
+
+
+//        val dir = File(
+//            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS),
+//            "GNSSRecorder"
+//        )
+//        if (!dir.exists()) {
+//            dir.mkdirs()
+//        }
+//
+//        val sessionTime = System.currentTimeMillis()
+//
+//        csvFile = File(dir, "raw_gnss_${sessionTime}.csv")
         csvWriter = csvFile!!.bufferedWriter()
         csvWriter?.write(
             "timestampMillis,satelliteId,constellationType,svid,cn0DbHz," +
@@ -327,8 +350,19 @@ class GnssRecordingService : Service() {
         val handler = Handler(Looper.getMainLooper())
         locationManager.registerGnssMeasurementsCallback(gnssCallback, handler)
 
-        ubxFile = File(dir, "raw_gnss_${sessionTime}.ubx")
+//        ubxFile = File(dir, "raw_gnss_${sessionTime}.ubx")
         ubxWriter = UbxWriter(ubxFile!!)
+
+        val recording = Recording(
+            id = sessionId,
+            startTime = System.currentTimeMillis(),
+            csvPath = csvFile!!.absolutePath,
+            ubxPath = ubxFile!!.absolutePath
+        )
+
+        CoroutineScope(Dispatchers.IO).launch {
+            db.recordingDao().insert(recording)
+        }
 
         locationListener =
             object : LocationListener {

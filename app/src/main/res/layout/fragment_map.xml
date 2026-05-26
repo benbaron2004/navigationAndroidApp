@@ -124,6 +124,14 @@
                 android:contentDescription="select_satellites"
                 tools:ignore="ContentDescription" />
 
+            <ImageButton
+                android:id="@+id/btnRecordings"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_marginStart="8dp"
+                android:scaleType="centerInside"
+                app:srcCompat="@drawable/outline_blinds_closed_24"
+                android:contentDescription="recordings" />
         </LinearLayout>
 
     </LinearLayout>

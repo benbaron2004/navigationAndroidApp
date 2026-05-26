@@ -15,7 +15,7 @@
         android:layout_weight="1"
         android:gravity="center"
         android:paddingBottom="24dp"
-        android:text="Raw gnss measurements are displayed in logs.\nTap the button to record them into a CSV + Ublox file."
+        android:text="Raw gnss measurements are displayed in logs.\nTap the button to record them into a CSV + UBX file."
         android:textSize="20sp"
         tools:ignore="HardcodedText" />
 

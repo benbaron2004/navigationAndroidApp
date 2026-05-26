@@ -32,6 +32,7 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.example.benapp.gnss.GnssRealtimeService
 import android.os.Handler
 import androidx.fragment.app.activityViewModels
+import com.example.benapp.data.RecordingList
 
 @Suppress("UNCHECKED_CAST", "DEPRECATION")
 class MapFragment : Fragment() {
@@ -59,11 +60,13 @@ class MapFragment : Fragment() {
     private val gnssTimeoutMillis = 5000L
 
     private val timeoutHandler = Handler(Looper.getMainLooper())
+
     private val timeoutRunnable = object : Runnable {
         override fun run() {
             val now = System.currentTimeMillis()
 
-            if (lastGnssUpdateTime != 0L &&
+            if (cbCalcLocation.isChecked &&
+                lastGnssUpdateTime != 0L &&
                 now - lastGnssUpdateTime > gnssTimeoutMillis
             ) {
                 calcMarker.icon = ContextCompat.getDrawable(
@@ -72,7 +75,6 @@ class MapFragment : Fragment() {
                 )
                 map.invalidate()
             }
-
             timeoutHandler.postDelayed(this, 1000)
         }
     }
@@ -120,7 +122,6 @@ class MapFragment : Fragment() {
         map.controller.setCenter(GeoPoint(32.0, 34.8))
 
         cbAndroidLocation.setOnCheckedChangeListener { _, isChecked ->
-            Log.d("MAP_DEBUG", "Android switch changed: $isChecked")
             if (isChecked) {
                 startRealtimeLocation()
                 showLastKnownLocation()
@@ -154,6 +155,7 @@ class MapFragment : Fragment() {
 
         checkLocationPermission()
 
+//////////////////////
         val btnConstellations = view.findViewById<ImageButton>(R.id.btnConstellations)
         btnConstellations.setOnClickListener {
             val bottomSheet = ConstellationBottomSheet(
@@ -188,6 +190,14 @@ class MapFragment : Fragment() {
             )
             bottomSheet.show(parentFragmentManager, "SatelliteSelectionBottomSheet")
         }
+
+        val btnRecordings = view.findViewById<ImageButton>(R.id.btnRecordings)
+
+        btnRecordings.setOnClickListener {
+            val sheet = RecordingList()
+            sheet.show(parentFragmentManager, "RecordingList")
+        }
+
         return view
     }
 //////////////////////

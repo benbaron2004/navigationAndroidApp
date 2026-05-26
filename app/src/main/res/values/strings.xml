@@ -15,4 +15,5 @@
     <string name="satAz">azimuth</string>
     <string name="number">number</string>
     <string name="Constellation_selection">Constellation selection</string>
+    <string name="recording_list">Recording List</string>
 </resources>
