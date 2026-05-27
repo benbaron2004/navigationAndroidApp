@@ -4,7 +4,7 @@ import android.content.Context
 import java.io.File
 import java.io.FileOutputStream
 
-class geoid_finder {
+class GeoidFinder {
 
     fun getGeoidFilePath(context: Context): String {
         val geoidFileName = "WW15MGH.GRD"

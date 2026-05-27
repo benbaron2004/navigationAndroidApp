@@ -22,7 +22,7 @@ import androidx.core.app.NotificationCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.example.benapp.rtk.NtripClient
 import com.example.benapp.rtk.RtkEngine
-import com.example.benapp.rtk.geoid_finder
+import com.example.benapp.rtk.GeoidFinder
 import com.example.benapp.ubx.UbxFrameBuilder
 import java.io.File
 import java.io.FileOutputStream
@@ -144,7 +144,7 @@ class GnssRealtimeService : Service() {
         ubxFile = FileOutputStream(ubxFilePath, true)
         Log.d("GNSS", "UBX LOG FILE: ${ubxFilePath.absolutePath}")
 
-        val geoidPath = geoid_finder().getGeoidFilePath(this)
+        val geoidPath = GeoidFinder().getGeoidFilePath(this)
         val tracePath = File(getExternalFilesDir(null), "rtk_trace.txt").absolutePath
 
         val started = rtkEngine.startRtkServer(geoidPath, tracePath)

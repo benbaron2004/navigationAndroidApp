@@ -44,15 +44,32 @@ class RecordingListBottomSheet : BottomSheetDialogFragment() {
                 when (item.title) {
 
                     "Delete" -> {
-                        CoroutineScope(Dispatchers.IO).launch {
-                            db.recordingDao().delete(recording.id)
 
-                            val data = db.recordingDao().getAll()
+                        androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                            .setTitle("Delete recording")
+                            .setMessage("Are you sure you want to delete this recording?")
+                            .setPositiveButton("Delete") { _, _ ->
 
-                            withContext(Dispatchers.Main) {
-                                adapter.updateData(data)
+                                CoroutineScope(Dispatchers.IO).launch {
+                                    val rec = db.recordingDao().getById(recording.id)
+
+                                    rec?.let {
+                                        File(it.csvPath).delete()
+                                        File(it.ubxPath).delete()
+                                        File(it.csvPath).parentFile?.deleteRecursively()
+                                    }
+
+                                    db.recordingDao().delete(recording.id)
+
+                                    val data = db.recordingDao().getAll()
+
+                                    withContext(Dispatchers.Main) {
+                                        adapter.updateData(data)
+                                    }
+                                }
                             }
-                        }
+                            .setNegativeButton("Cancel", null)
+                            .show()
                         true
                     }
 
