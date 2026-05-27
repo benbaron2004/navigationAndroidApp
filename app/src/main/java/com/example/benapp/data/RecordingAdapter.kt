@@ -1,11 +1,12 @@
 package com.example.benapp.data
 
+import android.view.View
 import androidx.recyclerview.widget.RecyclerView
 import com.example.benapp.R
 
 class RecordingAdapter(
     private var recordings: List<Recording>,
-    private val onClick: (Recording) -> Unit
+    private val onClick: (Recording, View) -> Unit
 ) :
     RecyclerView.Adapter<RecordingAdapter.RecordingViewHolder>() {
 
@@ -38,7 +39,7 @@ class RecordingAdapter(
             java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(java.util.Date(rec.startTime))
 
         viewHolder.itemView.setOnClickListener {
-            onClick(rec)
+            onClick(rec, viewHolder.itemView)
         }
     }
 

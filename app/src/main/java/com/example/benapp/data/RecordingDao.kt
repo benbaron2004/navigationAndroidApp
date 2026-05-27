@@ -12,4 +12,6 @@ interface RecordingDao {
 
     @Query("DELETE FROM Recording WHERE id = :id")
     fun delete(id: String)
+
+
 }

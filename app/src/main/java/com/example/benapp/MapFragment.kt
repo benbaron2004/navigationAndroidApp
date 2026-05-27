@@ -32,7 +32,7 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.example.benapp.gnss.GnssRealtimeService
 import android.os.Handler
 import androidx.fragment.app.activityViewModels
-import com.example.benapp.data.RecordingList
+import com.example.benapp.data.RecordingListBottomSheet
 
 @Suppress("UNCHECKED_CAST", "DEPRECATION")
 class MapFragment : Fragment() {
@@ -194,7 +194,7 @@ class MapFragment : Fragment() {
         val btnRecordings = view.findViewById<ImageButton>(R.id.btnRecordings)
 
         btnRecordings.setOnClickListener {
-            val sheet = RecordingList()
+            val sheet = RecordingListBottomSheet()
             sheet.show(parentFragmentManager, "RecordingList")
         }
 

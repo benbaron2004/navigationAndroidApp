@@ -114,13 +114,14 @@
                 app:srcCompat="@drawable/outline_discover_tune_24"
                 tools:ignore="ContentDescription,ImageContrastCheck,SpeakableTextPresentCheck" />
 
+
             <ImageButton
                 android:id="@+id/btnSatellites"
                 android:layout_width="72dp"
                 android:layout_height="72dp"
                 android:layout_marginStart="8dp"
                 android:scaleType="centerInside"
-                app:srcCompat="@drawable/outline_dashboard_24"
+                app:srcCompat="@drawable/satellite"
                 android:contentDescription="select_satellites"
                 tools:ignore="ContentDescription" />
 

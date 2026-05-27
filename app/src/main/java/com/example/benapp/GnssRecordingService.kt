@@ -88,7 +88,7 @@ class GnssRecordingService : Service() {
         isRunning = false
         Toast.makeText(
             this,
-            "GNSS recording stopped, files saved in Documents/GNSSRecorder",
+            "GNSS recording stopped, files saved in recording list in map page",
             Toast.LENGTH_LONG
         ).show()
         stopRecording()
@@ -324,8 +324,8 @@ class GnssRecordingService : Service() {
         val sessionDir = File(baseDir, sessionId)
         sessionDir.mkdirs()
 
-        csvFile = File(sessionDir, "raw.csv")
-        ubxFile = File(sessionDir, "raw.ubx")
+        csvFile = File(sessionDir, "${sessionId}.csv")
+        ubxFile = File(sessionDir, "${sessionId}.ubx")
 
 
 //        val dir = File(
