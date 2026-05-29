@@ -3,7 +3,6 @@ package com.example.benapp.data
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -101,7 +100,7 @@ class RecordingListBottomSheet : BottomSheetDialogFragment() {
                     "See recording on map" -> {
                         val bundle = Bundle()
                         bundle.putString("csvPath", recording.csvPath)
-
+                        bundle.putString("rtkCsvPath", recording.rtkCsvPath)
                         val fragment = RecordingOnMapFragment()
                         fragment.arguments = bundle
 

@@ -19,7 +19,6 @@ import org.osmdroid.views.overlay.Marker
 class RecordingOnMapFragment : Fragment() {
     private lateinit var map: MapView
     private lateinit var returnBtn: ImageButton
-    private val points = mutableListOf<GeoPoint>()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -35,14 +34,17 @@ class RecordingOnMapFragment : Fragment() {
         map.controller.setZoom(12.0)
         map.controller.setCenter(GeoPoint(32.0853, 34.7818))
 
-
         val csvPath = arguments?.getString("csvPath")
-        if (csvPath != null) {
+        val rtkCsvPath = arguments?.getString("rtkCsvPath")
+
+        if (csvPath != null && rtkCsvPath != null) {
             map.post {
-                readCsv(csvPath)
+                readCsv(csvPath, 10, 11, "blue")
+                readCsv(rtkCsvPath, 1, 2, "red")
             }
         }
 
+        map.overlays.clear()
         map.invalidate()
         returnBtn = view.findViewById(R.id.returnBackBtn)
         returnBtn.setOnClickListener { returnBack() }
@@ -51,41 +53,45 @@ class RecordingOnMapFragment : Fragment() {
         return view
     }
 
-    private fun readCsv(csvPath: String) {
+    private fun readCsv(csvPath: String, latColumn: Int, lonColumn: Int, routeColor: String) {
         val file = File(csvPath)
         val lines = file.readLines()
+
+        val tempPoints = mutableListOf<GeoPoint>()
 
         for (line in lines) {
             val parts = line.split(",")
 
-            if (parts.size < 12) continue
-
-            val lat = parts[10].toDoubleOrNull()
-            val lon = parts[11].toDoubleOrNull()
+            val lat = parts[latColumn].toDoubleOrNull()
+            val lon = parts[lonColumn].toDoubleOrNull()
 
             if (lat == null || lon == null) continue
             if (lat == 0.0 && lon == 0.0) continue
 
-            Log.d("RecordingOnMapFragment", "Point added: ($lat, $lon)")
-            points.add(GeoPoint(lat, lon))
+            tempPoints.add(GeoPoint(lat, lon))
         }
 
-        displayCsvOnMap()
+        drawPoints(tempPoints, routeColor)
     }
 
-    private fun displayCsvOnMap() {
-        map.overlays.clear()
+    private fun drawPoints(tempPoints: List<GeoPoint>, routeColor: String) {
+        val color = when (routeColor) {
+            "red" -> android.graphics.Color.RED
+            "blue" -> android.graphics.Color.BLUE
+            else -> android.graphics.Color.BLACK
+        }
 
-        for (point in points) {
+        tempPoints.forEachIndexed { index, point ->
             val marker = Marker(map)
             marker.position = point
             marker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
-            marker.icon =
-                resources.getDrawable(org.osmdroid.library.R.drawable.marker_default, null)
-            marker.icon.setTint(android.graphics.Color.BLUE)
 
-            marker.title = "${point.latitude}, ${point.longitude}"
+            marker.icon = resources.getDrawable(
+                org.osmdroid.library.R.drawable.marker_default, null
+            )
 
+            marker.icon.setTint(color)
+            marker.title = "${point.latitude},${point.longitude}"
             map.overlays.add(marker)
         }
 

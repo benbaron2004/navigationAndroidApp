@@ -3,7 +3,10 @@ package com.example.benapp
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.*
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.location.*
 import android.os.Build
@@ -15,6 +18,8 @@ import android.util.Log
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.room.Room
 import com.example.benapp.data.AppDatabase
 import com.example.benapp.data.Recording
@@ -23,6 +28,7 @@ import com.example.benapp.ubx.UbxWriter
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import org.osmdroid.util.GeoPoint
 import java.io.BufferedWriter
 import java.io.File
 
@@ -52,6 +58,9 @@ class GnssRecordingService : Service() {
     private var ubxWriter: UbxWriter? = null
     private var ubxFile: File? = null
 
+    private var csvRtkWriter: BufferedWriter? = null
+    private var csvRtkFile: File? = null
+
     private val NOTIF_CHANNEL_ID = "GnssRecordingChannel"
 
     @Volatile
@@ -72,7 +81,14 @@ class GnssRecordingService : Service() {
         db = Room.databaseBuilder(
             applicationContext,
             AppDatabase::class.java, "recordings.db"
-        ).build()
+
+        )
+            .build()
+
+        LocalBroadcastManager.getInstance(this)
+            .registerReceiver(
+                rtkReceiver, IntentFilter("GNSS_POSITION_UPDATE")
+            )
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -92,6 +108,7 @@ class GnssRecordingService : Service() {
             Toast.LENGTH_LONG
         ).show()
         stopRecording()
+
         super.onDestroy()
     }
 
@@ -326,19 +343,9 @@ class GnssRecordingService : Service() {
 
         csvFile = File(sessionDir, "${sessionId}.csv")
         ubxFile = File(sessionDir, "${sessionId}.ubx")
+        csvRtkFile = File(sessionDir, "${sessionId}_rtk.csv")
 
 
-//        val dir = File(
-//            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS),
-//            "GNSSRecorder"
-//        )
-//        if (!dir.exists()) {
-//            dir.mkdirs()
-//        }
-//
-//        val sessionTime = System.currentTimeMillis()
-//
-//        csvFile = File(dir, "raw_gnss_${sessionTime}.csv")
         csvWriter = csvFile!!.bufferedWriter()
         csvWriter?.write(
             "timestampMillis,satelliteId,constellationType,svid,cn0DbHz," +
@@ -347,17 +354,20 @@ class GnssRecordingService : Service() {
                     "fullBiasNanos,biasNanos,timeNanos,hwDiscontinuityCount,carrierFrequencyHz,frequencyBand,isUsedInFix\n"
         )
 
+        csvRtkWriter = csvRtkFile!!.bufferedWriter()
+        csvRtkWriter?.write("timestamp,lat,lon\n")
+
         val handler = Handler(Looper.getMainLooper())
         locationManager.registerGnssMeasurementsCallback(gnssCallback, handler)
 
-//        ubxFile = File(dir, "raw_gnss_${sessionTime}.ubx")
         ubxWriter = UbxWriter(ubxFile!!)
 
         val recording = Recording(
             id = sessionId,
             startTime = System.currentTimeMillis(),
             csvPath = csvFile!!.absolutePath,
-            ubxPath = ubxFile!!.absolutePath
+            ubxPath = ubxFile!!.absolutePath,
+            rtkCsvPath = csvRtkFile!!.absolutePath
         )
 
         CoroutineScope(Dispatchers.IO).launch {
@@ -385,11 +395,6 @@ class GnssRecordingService : Service() {
             statusCallback,
             Handler(Looper.getMainLooper())
         )
-
-        Log.d(
-            TAG,
-            "GNSS recording started: ${csvFile!!.absolutePath} and ${ubxFile!!.absolutePath}"
-        )
     }
 
     private fun stopRecording() {
@@ -406,6 +411,24 @@ class GnssRecordingService : Service() {
         ubxWriter?.close()
         ubxWriter = null
 
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(rtkReceiver)
+        csvRtkWriter?.flush()
+        csvRtkWriter?.close()
+        csvRtkWriter = null
+
         Log.d(TAG, "GNSS recording stopped")
+    }
+
+    private val rtkReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            val lat = intent?.getDoubleExtra("lat", 0.0)
+            val lon = intent?.getDoubleExtra("lon", 0.0)
+
+            val timestamp = System.currentTimeMillis()
+
+            csvRtkWriter?.write(
+                "$timestamp,$lat,$lon\n"
+            )
+        }
     }
 }

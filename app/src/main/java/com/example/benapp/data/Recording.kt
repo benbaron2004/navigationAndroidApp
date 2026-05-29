@@ -8,5 +8,6 @@ data class Recording(
     @PrimaryKey val id: String,
     val startTime: Long,
     val csvPath: String,
-    val ubxPath: String
+    val ubxPath: String,
+    val rtkCsvPath: String
 )

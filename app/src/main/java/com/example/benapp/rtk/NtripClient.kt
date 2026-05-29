@@ -1,17 +1,13 @@
 package com.example.benapp.rtk
 
-import android.content.Context
 import android.util.Base64
 import android.util.Log
 import kotlinx.coroutines.*
-import java.io.File
-import java.io.FileOutputStream
 import java.io.InputStream
 import java.io.OutputStream
 import java.net.Socket
 
 class NtripClient(
-    private val context: Context,
     private val host: String,
     private val port: Int,
     private val mountPoint: String,
@@ -26,8 +22,6 @@ class NtripClient(
     private var socket: Socket? = null
     private var input: InputStream? = null
     private var output: OutputStream? = null
-
-    private var rtcmFile: FileOutputStream? = null
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -89,13 +83,6 @@ class NtripClient(
                 }
 
                 Log.d(TAG, "NTRIP stream started")
-
-                val file = File(context.getExternalFilesDir(null), "rtcm_log.rtcm3")
-
-                rtcmFile = FileOutputStream(file, true)
-
-                Log.d(TAG, "Saving RTCM to: ${file.absolutePath}")
-
                 val rtcmBuffer = ByteArray(4096)
 
                 while (isRunning) {
@@ -110,7 +97,6 @@ class NtripClient(
                         val data = rtcmBuffer.copyOf(bytesRead)
                         Log.d(TAG, "RTCM received: $bytesRead bytes")
 
-                        rtcmFile?.write(data)
                         onRtcmDataReceived?.invoke(data)
                     }
                 }
@@ -127,15 +113,13 @@ class NtripClient(
 
         try {
             socket?.close()
-            rtcmFile?.flush()
-            rtcmFile?.close()
         } catch (_: Exception) {
         }
 
         socket = null
         input = null
         output = null
-        rtcmFile = null
+//        rtcmFile = null
 
         Log.d(TAG, "NTRIP stopped")
     }

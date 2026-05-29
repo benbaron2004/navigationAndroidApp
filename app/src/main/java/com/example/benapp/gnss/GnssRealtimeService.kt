@@ -151,7 +151,6 @@ class GnssRealtimeService : Service() {
         Log.d("RTK", "RTK STARTED = $started")
 
         ntripClient = NtripClient(
-            context = this,
             host = "products.igs-ip.net",
             port = 2101,
             mountPoint = "RTCM3EPH",
