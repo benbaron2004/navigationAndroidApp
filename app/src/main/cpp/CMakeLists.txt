@@ -34,6 +34,7 @@ include_directories(rtklib)
 add_library(rtklib_bridge SHARED
         # 1. Your custom JNI Bridge (we will write this next)
         rtklib_bridge.cpp
+        rtklib/CombinedAngleKalmanFilter.cpp
 
         # 2. RTKLIB Core Math & Logic
         rtklib/rtkcmn.c

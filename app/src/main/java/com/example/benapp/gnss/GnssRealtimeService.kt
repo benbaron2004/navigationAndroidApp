@@ -12,6 +12,8 @@ import android.content.pm.ServiceInfo
 import android.location.GnssMeasurement
 import android.location.GnssMeasurementsEvent
 import android.location.GnssStatus
+import android.location.Location
+import android.location.LocationListener
 import android.location.LocationManager
 import android.os.Build
 import android.os.Handler
@@ -27,6 +29,7 @@ import com.example.benapp.ubx.UbxFrameBuilder
 import java.io.File
 import java.io.FileOutputStream
 import kotlin.collections.emptyMap
+import kotlin.math.abs
 
 @Suppress("DEPRECATION")
 class GnssRealtimeService : Service() {
@@ -42,6 +45,13 @@ class GnssRealtimeService : Service() {
     private var ubxFile: FileOutputStream? = null
 
     private val handler = Handler(Looper.getMainLooper())
+
+    private var kalmanReferenceWasSet = false
+    private val networkLocationListener = object : LocationListener {
+        override fun onLocationChanged(location: Location) {
+            maybeSetKalmanReference(location, source = "network update")
+        }
+    }
 
     private val rtkRunnable = object : Runnable {
         override fun run() {
@@ -144,11 +154,23 @@ class GnssRealtimeService : Service() {
         ubxFile = FileOutputStream(ubxFilePath, true)
         Log.d("GNSS", "UBX LOG FILE: ${ubxFilePath.absolutePath}")
 
+        // Try to set a real Android Network Provider reference.
+        // Never use fake (0,0) as a reference, because it makes the first RTK point fail the reference gate.
+        if (!trySetInitialKalmanReference()) {
+            rtkEngine.disableKalmanReferencePoint()
+            Log.w(
+                "RTK",
+                "No usable network reference yet; Kalman reference disabled until a network update arrives"
+            )
+        }
+
         val geoidPath = GeoidFinder().getGeoidFilePath(this)
         val tracePath = File(getExternalFilesDir(null), "rtk_trace.txt").absolutePath
 
         val started = rtkEngine.startRtkServer(geoidPath, tracePath)
         Log.d("RTK", "RTK STARTED = $started")
+
+        startNetworkReferenceUpdates()
 
         ntripClient = NtripClient(
             host = "products.igs-ip.net",
@@ -215,6 +237,84 @@ class GnssRealtimeService : Service() {
     private fun startGnss() {
         val gnssHandler = Handler(Looper.getMainLooper())
         locationManager.registerGnssMeasurementsCallback(measCallback, gnssHandler)
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun trySetInitialKalmanReference(): Boolean {
+        val networkLocation = locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER)
+        if (maybeSetKalmanReference(networkLocation, source = "lastKnown NETWORK_PROVIDER")) {
+            return true
+        }
+
+        // Fallback to the best last-known location only if it is real and usable.
+        val gpsLocation = locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+        return maybeSetKalmanReference(gpsLocation, source = "lastKnown GPS_PROVIDER")
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun startNetworkReferenceUpdates() {
+        if (kalmanReferenceWasSet) return
+        if (!locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
+            Log.w("RTK", "NETWORK_PROVIDER disabled; cannot get Kalman reference update")
+            return
+        }
+
+        locationManager.requestLocationUpdates(
+            LocationManager.NETWORK_PROVIDER,
+            5000L,
+            0f,
+            networkLocationListener,
+            Looper.getMainLooper()
+        )
+    }
+
+    private fun maybeSetKalmanReference(location: Location?, source: String): Boolean {
+        if (kalmanReferenceWasSet) return true
+        if (!isUsableReferenceLocation(location)) {
+            Log.w("RTK", "Ignoring unusable Kalman reference from $source: $location")
+            return false
+        }
+
+        rtkEngine.setKalmanReferenceFromNetworkLocation(
+            location = location!!,
+            minimumRadiusM = 1000.0
+        )
+        kalmanReferenceWasSet = true
+        Log.d(
+            "RTK",
+            "Kalman reference set from $source: lat=${location.latitude}, lon=${location.longitude}, acc=${location.accuracy}"
+        )
+
+        try {
+            locationManager.removeUpdates(networkLocationListener)
+        } catch (_: Exception) {
+        }
+        return true
+    }
+
+    private fun isUsableReferenceLocation(location: Location?): Boolean {
+        if (location == null) return false
+        if (!isUsableCoordinate(location.latitude, location.longitude)) return false
+
+        // Fake fallback locations commonly appear as exactly 0,0.
+        if (location.latitude < 1e-9 && location.longitude < 1e-9) return false
+
+        // Very inaccurate network fixes should not gate the Kalman startup.
+        if (location.hasAccuracy() && location.accuracy > 5000f) return false
+
+        // Avoid very stale last-known locations.
+        val ageMillis = System.currentTimeMillis() - location.time
+        if (location.time > 0 && ageMillis > 10 * 60 * 1000L) return false
+
+        return true
+    }
+
+    private fun isUsableCoordinate(lat: Double, lon: Double): Boolean {
+        return java.lang.Double.isFinite(lat) &&
+                java.lang.Double.isFinite(lon) &&
+                lat in -90.0..90.0 &&
+                lon in -180.0..180.0 &&
+                !(abs(lat) < 1e-9 && abs(lon) < 1e-9)
     }
 
     override fun onDestroy() {

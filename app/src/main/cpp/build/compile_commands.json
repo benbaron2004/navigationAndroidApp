@@ -1,0 +1,176 @@
+[
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang++ -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib_bridge.cpp.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib_bridge.cpp",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib_bridge.cpp",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib_bridge.cpp.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang++ -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/CombinedAngleKalmanFilter.cpp.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/CombinedAngleKalmanFilter.cpp",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/CombinedAngleKalmanFilter.cpp",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/CombinedAngleKalmanFilter.cpp.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/rtkcmn.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rtkcmn.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rtkcmn.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/rtkcmn.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/rtkpos.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rtkpos.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rtkpos.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/rtkpos.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/rtksvr.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rtksvr.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rtksvr.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/rtksvr.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/pntpos.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/pntpos.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/pntpos.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/pntpos.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/ephemeris.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/ephemeris.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/ephemeris.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/ephemeris.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/lambda.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/lambda.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/lambda.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/lambda.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/solution.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/solution.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/solution.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/solution.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/geoid.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/geoid.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/geoid.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/geoid.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/sbas.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/sbas.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/sbas.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/sbas.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/trace.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/trace.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/trace.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/trace.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/rtcm.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rtcm.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rtcm.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/rtcm.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/rtcm2.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rtcm2.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rtcm2.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/rtcm2.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/rtcm3.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rtcm3.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rtcm3.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/rtcm3.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/rtcm3e.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rtcm3e.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rtcm3e.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/rtcm3e.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/rcvraw.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcvraw.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcvraw.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/rcvraw.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/stream.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/stream.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/stream.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/stream.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/rcv/ublox.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/ublox.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/ublox.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/rcv/ublox.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/rcv/rt17.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/rt17.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/rt17.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/rcv/rt17.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/rcv/binex.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/binex.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/binex.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/rcv/binex.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/rcv/crescent.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/crescent.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/crescent.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/rcv/crescent.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/rcv/javad.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/javad.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/javad.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/rcv/javad.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/rcv/novatel.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/novatel.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/novatel.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/rcv/novatel.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/rcv/nvs.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/nvs.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/nvs.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/rcv/nvs.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/rcv/septentrio.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/septentrio.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/septentrio.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/rcv/septentrio.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/rcv/skytraq.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/skytraq.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/skytraq.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/rcv/skytraq.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/rcv/swiftnav.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/swiftnav.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/swiftnav.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/rcv/swiftnav.c.o"
+},
+{
+  "directory": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/build",
+  "command": "/usr/bin/clang -DENACMP -DENAGAL -DENAGLO -DNFREQ=3 -DTRACE -Drtklib_bridge_EXPORTS -I/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib -g -arch arm64 -fPIC -o CMakeFiles/rtklib_bridge.dir/rtklib/rcv/unicore.c.o -c /Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/unicore.c",
+  "file": "/Users/benbaron/Desktop/BenApp/app/src/main/cpp/rtklib/rcv/unicore.c",
+  "output": "CMakeFiles/rtklib_bridge.dir/rtklib/rcv/unicore.c.o"
+}
+]
