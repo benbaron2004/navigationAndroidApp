@@ -12,6 +12,7 @@ import android.content.pm.ServiceInfo
 import android.location.GnssMeasurement
 import android.location.GnssMeasurementsEvent
 import android.location.GnssStatus
+import android.location.Location
 import android.location.LocationManager
 import android.os.Build
 import android.os.Handler
@@ -20,6 +21,7 @@ import android.os.Looper
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import com.example.benapp.mockLoc.LocationDecisionEngine
 import com.example.benapp.rtk.NtripClient
 import com.example.benapp.rtk.RtkEngine
 import com.example.benapp.rtk.GeoidFinder
@@ -52,15 +54,28 @@ class GnssRealtimeService : Service() {
                 val lon = sol[1]
                 val fix = sol[3]
 
-                Log.d("RTK", "LAT=$lat LON=$lon FIX=$fix")
+                val isValid = fix > 0.0 && lat != 0.0 && lon != 0.0
 
-                val intent = Intent("GNSS_POSITION_UPDATE")
-                intent.putExtra("lat", lat)
-                intent.putExtra("lon", lon)
-                intent.putExtra("fix", fix)
+                if (isValid) {
+                    val location = Location("rtk").apply {
+                        latitude = lat
+                        longitude = lon
+                    }
+                    LocationDecisionEngine.rtk = location
 
-                LocalBroadcastManager.getInstance(this@GnssRealtimeService)
-                    .sendBroadcast(intent)
+                    Log.d("RTK", "LAT=$lat LON=$lon FIX=$fix")
+
+                    val intent = Intent("GNSS_POSITION_UPDATE")
+                    intent.putExtra("lat", lat)
+                    intent.putExtra("lon", lon)
+                    intent.putExtra("fix", fix)
+
+                    LocalBroadcastManager.getInstance(this@GnssRealtimeService)
+                        .sendBroadcast(intent)
+                } else {
+                    LocationDecisionEngine.rtk = null
+                    Log.d("RTK", "Invalid solution -> ignored")
+                }
 
             } catch (e: Exception) {
                 Log.e("RTK", "Solution error", e)

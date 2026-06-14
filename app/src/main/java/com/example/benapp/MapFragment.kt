@@ -33,6 +33,9 @@ import com.example.benapp.gnss.GnssRealtimeService
 import android.os.Handler
 import androidx.fragment.app.activityViewModels
 import com.example.benapp.data.RecordingListBottomSheet
+import com.example.benapp.mockLoc.LocationDecisionEngine
+
+import com.example.benapp.mockLoc.LocationMockService
 
 @Suppress("UNCHECKED_CAST", "DEPRECATION")
 class MapFragment : Fragment() {
@@ -254,6 +257,7 @@ class MapFragment : Fragment() {
                 val location: Location = result.lastLocation ?: return
                 val point = GeoPoint(location.latitude, location.longitude)
 
+                LocationDecisionEngine.fused = location
                 lastGeoPoint = point
 
                 if (cbAndroidLocation.isChecked) {

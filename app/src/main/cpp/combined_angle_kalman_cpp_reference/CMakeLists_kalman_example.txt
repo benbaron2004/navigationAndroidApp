@@ -1,0 +1,14 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(rtk_kalman)
+
+add_library(
+    rtk_kalman
+    SHARED
+    CombinedAngleKalmanFilter.cpp
+    kalman_jni_example. 
+)
+
+find_library(log-lib log)
+target_link_libraries(rtk_kalman ${log-lib})
+
+target_compile_features(rtk_kalman PRIVATE cxx_std_17)

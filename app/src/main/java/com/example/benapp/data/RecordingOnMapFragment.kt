@@ -1,8 +1,8 @@
 package com.example.benapp.data
 
+import android.annotation.SuppressLint
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -15,6 +15,7 @@ import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import java.io.File
 import org.osmdroid.views.overlay.Marker
+import org.osmdroid.views.overlay.Polyline
 
 class RecordingOnMapFragment : Fragment() {
     private lateinit var map: MapView
@@ -74,6 +75,7 @@ class RecordingOnMapFragment : Fragment() {
         drawPoints(tempPoints, routeColor)
     }
 
+    @SuppressLint("UseCompatLoadingForDrawables")
     private fun drawPoints(tempPoints: List<GeoPoint>, routeColor: String) {
         val color = when (routeColor) {
             "red" -> android.graphics.Color.RED
@@ -81,7 +83,14 @@ class RecordingOnMapFragment : Fragment() {
             else -> android.graphics.Color.BLACK
         }
 
-        tempPoints.forEachIndexed { index, point ->
+        val polyline = Polyline()
+        polyline.setPoints(tempPoints)
+        polyline.outlinePaint.color = color
+        polyline.outlinePaint.strokeWidth = 8f
+
+        map.overlays.add(polyline)
+
+        tempPoints.forEach { point ->
             val marker = Marker(map)
             marker.position = point
             marker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)

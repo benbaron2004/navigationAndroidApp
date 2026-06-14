@@ -6,7 +6,13 @@ import androidx.appcompat.app.AppCompatDelegate
 import org.osmdroid.config.Configuration
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
+import com.example.benapp.mockLoc.LocationMockService
+import android.location.LocationManager
+import android.util.Log
+
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var mockService: LocationMockService
 
     override fun onCreate(savedInstanceState: Bundle?) {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
@@ -17,6 +23,10 @@ class MainActivity : AppCompatActivity() {
             applicationContext,
             getSharedPreferences("osm_prefs", MODE_PRIVATE)
         )
+
+        val locationManager = getSystemService(LocationManager::class.java)
+        mockService = LocationMockService(this, locationManager)
+        mockService.start()
 
         if (savedInstanceState == null) {
             supportFragmentManager.beginTransaction()
@@ -52,5 +62,10 @@ class MainActivity : AppCompatActivity() {
                 else -> false
             }
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        mockService.stop()
     }
 }
